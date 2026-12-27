@@ -1,0 +1,340 @@
+package ui
+
+import (
+	"strings"
+
+	"travelsaga/internal/api"
+	"travelsaga/internal/catalog"
+)
+
+templ layout(title string, demo bool, active string) {
+	<!DOCTYPE html>
+	<html lang="fa" dir="rtl">
+		<head>
+			<meta charset="utf-8"/>
+			<meta name="viewport" content="width=device-width, initial-scale=1"/>
+			<title>{ title } | سامانه رزرو یکپارچه</title>
+			<link rel="icon" href="/static/icon.svg" type="image/svg+xml"/>
+			<link rel="stylesheet" href="/static/app.css"/>
+			<script src="/static/htmx.min.js" defer></script>
+		</head>
+		<body>
+			<header class="top">
+				<div class="wrap">
+					<a class="brand" href="/">رزرو یکپارچه سفر و کنفرانس</a>
+					<nav aria-label="منوی اصلی">
+						@navLink("/", "رزرو جدید", active == "form")
+						@navLink("/history", "تراکنش‌ها", active == "history")
+						if demo {
+							@navLink("/demo", "آزمایش سرورها", active == "demo")
+						}
+					</nav>
+				</div>
+			</header>
+			<main class="wrap">
+				<h1>{ title }</h1>
+				{ children... }
+			</main>
+		</body>
+	</html>
+}
+
+templ navLink(href, text string, current bool) {
+	<a
+		href={ templ.SafeURL(href) }
+		if current {
+			aria-current="page"
+		}
+	>{ text }</a>
+}
+
+// Icons are from Heroicons (MIT licence).
+templ icon(s api.Service) {
+	<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		switch s {
+			case api.Flight:
+				<path d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5"></path>
+			case api.Hotel:
+				<path d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Z"></path>
+			default:
+				<path d="M16.5 6v.75m0 3v.75m0 3v.75m0 3V18m-9-5.25h5.25M7.5 15h3M3.375 5.25c-.621 0-1.125.504-1.125 1.125v3.026a2.999 2.999 0 0 1 0 5.198v3.026c0 .621.504 1.125 1.125 1.125h17.25c.621 0 1.125-.504 1.125-1.125v-3.026a2.999 2.999 0 0 1 0-5.198V6.375c0-.621-.504-1.125-1.125-1.125H3.375Z"></path>
+		}
+	</svg>
+}
+
+templ errorPage(demo bool, msg string) {
+	@layout("خطا", demo, "") {
+		<p class="alert" role="alert">{ msg }</p>
+		<p><a href="/">بازگشت به فرم رزرو</a></p>
+	}
+}
+
+templ cityOptions(selected string) {
+	for _, c := range catalog.Cities {
+		<option value={ c.Code } selected?={ c.Code == selected }>{ c.Name }</option>
+	}
+}
+
+templ formPage(demo bool, d formData) {
+	@layout("رزرو جدید", demo, "form") {
+		if len(d.Errors) > 0 {
+			<div class="alert" role="alert">
+				<ul>
+					for _, e := range d.Errors {
+						<li>{ e }</li>
+					}
+				</ul>
+			</div>
+		}
+		<form method="post" action="/book">
+			<input type="hidden" name="request_key" value={ d.Req.RequestKey }/>
+			<div class="cards">
+				<fieldset class="card">
+					<legend>
+						@icon(api.Flight)
+						پرواز
+					</legend>
+					<label for="origin">مبدأ</label>
+					<select id="origin" name="origin">
+						@cityOptions(d.Req.Flight.Origin)
+					</select>
+					<label for="destination">مقصد</label>
+					<select id="destination" name="destination">
+						@cityOptions(d.Req.Flight.Destination)
+					</select>
+					<label for="date">تاریخ سفر (میلادی)</label>
+					<input id="date" type="date" name="date" value={ d.Req.Flight.Date } min={ d.Min } max={ d.Max } required/>
+				</fieldset>
+				<fieldset class="card">
+					<legend>
+						@icon(api.Hotel)
+						هتل
+					</legend>
+					<label for="city">شهر</label>
+					<select id="city" name="city">
+						@cityOptions(d.Req.Hotel.City)
+					</select>
+					<label for="check_in">تاریخ ورود (میلادی)</label>
+					<input id="check_in" type="date" name="check_in" value={ d.Req.Hotel.CheckIn } min={ d.Min } required/>
+					<label for="check_out">تاریخ خروج (میلادی)</label>
+					<input id="check_out" type="date" name="check_out" value={ d.Req.Hotel.CheckOut } min={ d.Min } required/>
+				</fieldset>
+				<fieldset class="card">
+					<legend>
+						@icon(api.Conference)
+						کنفرانس
+					</legend>
+					<label for="conference">شناسه کنفرانس</label>
+					if len(d.Conferences) > 0 {
+						<select id="conference" name="conference">
+							if !d.knownConference() {
+								<option value={ d.Req.Conference.ConferenceID } selected>{ d.Req.Conference.ConferenceID }</option>
+							}
+							for _, c := range d.Conferences {
+								<option value={ c.Key } selected?={ c.Key == d.Req.Conference.ConferenceID }>{ c.Key } - { strings.TrimPrefix(c.Label, "کنفرانس ") }</option>
+							}
+						</select>
+					} else {
+						<input id="conference" name="conference" dir="ltr" value={ d.Req.Conference.ConferenceID } required maxlength="60" autocomplete="off"/>
+						<p class="muted">فهرست کنفرانس‌ها در دسترس نیست. شناسه را وارد کنید.</p>
+					}
+				</fieldset>
+			</div>
+			<button class="primary" type="submit">ثبت رزرو یکپارچه</button>
+		</form>
+	}
+}
+
+templ txPage(demo bool, t api.Transaction) {
+	@layout("وضعیت تراکنش", demo, "") {
+		<dl class="facts">
+			<div><dt>شناسه تراکنش</dt><dd class="code" dir="ltr">{ t.ID }</dd></div>
+			<div><dt>زمان ثبت</dt><dd><bdi dir="ltr">{ faTime(t.CreatedAt) }</bdi></dd></div>
+		</dl>
+		@txLive(t)
+		<p><a href="/">ثبت رزرو دیگر</a></p>
+	}
+}
+
+templ txLive(t api.Transaction) {
+	<div
+		id="live"
+		if !t.State.Final() {
+			hx-get={ "/tx/" + t.ID + "/live" }
+			hx-trigger="every 1s"
+			hx-swap="outerHTML"
+		}
+	>
+		<div class={ "result", stateTone(t.State) } role="status">
+			<strong>{ stateNames[t.State] }</strong>
+			<p>{ resultText(t) }</p>
+		</div>
+		<div class="cards">
+			for _, s := range t.Steps {
+				<section class="card">
+					<h2>
+						@icon(s.Service)
+						{ serviceNames[s.Service] }
+					</h2>
+					<p><span class={ "badge", stepTone(s.Status) }>{ stepNames[s.Status] }</span></p>
+					if s.Reason != "" {
+						<p>{ reason(s.Reason) }</p>
+					}
+					<p class="muted">@stepDetails(s.Service, t.Request)</p>
+					if s.Attempts > 0 {
+						<p class="muted">زمان رزرو موقت: { faMS(s.HoldMS) }، تعداد تلاش: { fa(s.Attempts) }، نخ: { fa(s.ThreadID) }</p>
+					}
+				</section>
+			}
+		</div>
+		<h2>رویدادهای تراکنش</h2>
+		<div class="scroll" tabindex="0" role="region" aria-label="رویدادهای تراکنش">
+			<table>
+				<thead><tr><th>زمان</th><th>سرویس</th><th>رویداد</th><th>نخ</th></tr></thead>
+				<tbody>
+					for _, e := range t.Events {
+						<tr>
+							<td><bdi dir="ltr">{ offset(t, e) }</bdi></td>
+							<td>
+								if e.Service == "" {
+									ناظر تراکنش
+								} else {
+									{ serviceNames[e.Service] }
+								}
+							</td>
+							<td>{ eventText(e) }</td>
+							<td>
+								if e.ThreadID > 0 {
+									{ fa(e.ThreadID) }
+								}
+							</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+	</div>
+}
+
+templ stepDetails(s api.Service, r api.BookingRequest) {
+	switch s {
+		case api.Flight:
+			{ routeText(r.Flight) }، <bdi dir="ltr">{ faDate(r.Flight.Date) }</bdi>
+		case api.Hotel:
+			{ catalog.Name(r.Hotel.City) }، از <bdi dir="ltr">{ faDate(r.Hotel.CheckIn) }</bdi> تا <bdi dir="ltr">{ faDate(r.Hotel.CheckOut) }</bdi>
+		default:
+			<bdi dir="ltr">{ r.Conference.ConferenceID }</bdi>
+	}
+}
+
+templ historyPage(demo bool, list []api.Transaction) {
+	@layout("تراکنش‌ها", demo, "history") {
+		if len(list) == 0 {
+			<p>هنوز تراکنشی ثبت نشده است. <a href="/">اولین رزرو را ثبت کنید</a></p>
+		} else {
+			<div class="scroll" tabindex="0" role="region" aria-label="فهرست تراکنش‌ها">
+				<table>
+					<thead><tr><th>زمان ثبت</th><th>سفر</th><th>وضعیت</th><th>علت</th><th>جزئیات</th></tr></thead>
+					<tbody>
+						for _, t := range list {
+							<tr>
+								<td><bdi dir="ltr">{ faTime(t.CreatedAt) }</bdi></td>
+								<td>{ routeText(t.Request.Flight) }</td>
+								<td><span class={ "badge", stateTone(t.State) }>{ stateNames[t.State] }</span></td>
+								<td>
+									if t.FailedService != "" {
+										{ serviceNames[t.FailedService] }: { reason(t.Reason) }
+									} else if t.Reason != "" {
+										{ reason(t.Reason) }
+									}
+								</td>
+								<td><a href={ templ.SafeURL("/tx/" + t.ID) } aria-label={ "مشاهده تراکنش " + t.ID }>مشاهده</a></td>
+							</tr>
+						}
+					</tbody>
+				</table>
+			</div>
+		}
+	}
+}
+
+templ demoPage(date string, views []serverView) {
+	@layout("آزمایش سرورها", true, "demo") {
+		<section class="card">
+			<h2>سناریوهای آماده</h2>
+			<p>هر پیوند فرم رزرو را با اطلاعات همان سناریو باز می‌کند.</p>
+			<ul class="links">
+				<li><a href="/">موفقیت هر سه سرور</a></li>
+				<li><a href="/?destination=KIH">نبود ظرفیت پرواز</a></li>
+				<li><a href="/?city=TBZ">نبود ظرفیت هتل</a></li>
+				<li><a href="/?conference=CONF-FULL">نبود ظرفیت کنفرانس</a></li>
+			</ul>
+		</section>
+		<h2>شبیه‌سازی خطا</h2>
+		<div class="cards">
+			for _, v := range views {
+				@faultCard(v)
+			}
+		</div>
+		<h2>ظرفیت سرورها</h2>
+		<form class="inline" method="get" action="/demo">
+			<label for="day">تاریخ پرواز و شب اقامت (میلادی)</label>
+			<input id="day" type="date" name="date" value={ date } required/>
+			<button type="submit">نمایش</button>
+		</form>
+		for _, v := range views {
+			if v.Online {
+				<details open?={ v.Service != api.Flight }>
+					<summary>{ serviceNames[v.Service] }</summary>
+					<div class="scroll" tabindex="0" role="region" aria-label={ serviceNames[v.Service] }>
+						<table>
+							<thead><tr><th>مورد</th><th>ظرفیت</th><th>رزروشده</th><th>باقی‌مانده</th></tr></thead>
+							<tbody>
+								for _, it := range v.Inv.Items {
+									<tr><td>{ it.Label }</td><td>{ fa(it.Capacity) }</td><td>{ fa(it.Reserved) }</td><td>{ fa(it.Available()) }</td></tr>
+								}
+							</tbody>
+						</table>
+					</div>
+				</details>
+			}
+		}
+	}
+}
+
+templ faultCard(v serverView) {
+	<section class="card">
+		<h2>
+			@icon(v.Service)
+			{ serviceNames[v.Service] }
+		</h2>
+		if !v.Online {
+			<p><span class="badge bad">سرور در دسترس نیست</span></p>
+		} else {
+			<p>
+				<span class={ "badge", templ.KV("good", v.Inv.Fault.Mode == api.FaultNormal), templ.KV("busy", v.Inv.Fault.Mode != api.FaultNormal) }>{ faultNames[v.Inv.Fault.Mode] }</span>
+			</p>
+			<p class="muted">موقت: { fa(v.Inv.Reservations[api.Held]) }، تأییدشده: { fa(v.Inv.Reservations[api.Confirmed]) }، لغوشده: { fa(v.Inv.Reservations[api.Cancelled]) }، منقضی: { fa(v.Inv.Reservations[api.Expired]) }</p>
+			<form method="post" action="/demo/fault">
+				<input type="hidden" name="service" value={ string(v.Service) }/>
+				<label for={ "mode-" + string(v.Service) }>رفتار</label>
+				<select id={ "mode-" + string(v.Service) } name="mode">
+					for _, m := range faultModes {
+						<option value={ string(m) } selected?={ m == v.Inv.Fault.Mode }>{ faultNames[m] }</option>
+					}
+				</select>
+				<label for={ "op-" + string(v.Service) }>عملیات</label>
+				<select id={ "op-" + string(v.Service) } name="op">
+					for _, o := range opNames {
+						<option value={ o[0] } selected?={ o[0] == v.Inv.Fault.Op }>{ o[1] }</option>
+					}
+				</select>
+				<label for={ "delay-" + string(v.Service) }>تأخیر (میلی‌ثانیه)</label>
+				<input id={ "delay-" + string(v.Service) } type="number" name="delay_ms" min="0" max="60000" value="6000"/>
+				<label for={ "count-" + string(v.Service) }>تعداد درخواست‌ها (صفر یعنی نامحدود)</label>
+				<input id={ "count-" + string(v.Service) } type="number" name="count" min="0" max="1000" value="0"/>
+				<button type="submit">اعمال</button>
+			</form>
+		}
+	</section>
+}

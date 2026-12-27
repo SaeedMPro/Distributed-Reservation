@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" width="1000" height="470" role="img" aria-labelledby="t d"><title id="t">How the TPM reads the reply to Hold</title><desc id="d">Table from HTTP result to step status to next action.</desc>
+<style>
+svg{--bg:#fff;--band:#EDF0F3;--line:#74818D;--text:#17212B;--muted:#4A5865;--primary:#007A66;--soft:#D9F0EA;--accent:#FA6419;--warm:#FDEBD8;--bad:#9B1C1C;--badbg:#FBE3E1}
+text{font-family:Vazirmatn,"Noto Sans Arabic",Tahoma,"DejaVu Sans",sans-serif;font-size:15px;fill:var(--text)}
+.t{font-size:20px;font-weight:700}.b{font-weight:700}.s{font-size:13px;fill:var(--muted)}.w{fill:#fff;font-weight:700}
+.m{font-size:14px;font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.on{stroke:var(--band)}.p{fill:var(--primary)}.r{fill:var(--bad)}
+.a{stroke:var(--text);stroke-width:2;fill:none}.ap{stroke:var(--primary);stroke-width:2.5;fill:none}.ar{stroke:var(--bad);stroke-width:2;fill:none}
+.d{stroke-dasharray:7 5}.life{stroke:var(--line);stroke-width:1.5;stroke-dasharray:3 5}
+.c{font-family:ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;font-size:14px}.cs{font-family:ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;font-size:12.5px;fill:var(--muted)}</style>
+<defs><marker id="ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#17212B"/></marker><marker id="mp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#007A66"/></marker><marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#9B1C1C"/></marker></defs>
+<rect width="1000" height="470" rx="14" fill="var(--bg)"/>
+<text x="500.0" y="36" class="t" text-anchor="middle">How the TPM reads the reply to Hold</text>
+<text x="180" y="76" class="b" text-anchor="middle">What the TPM receives</text>
+<text x="500" y="76" class="b" text-anchor="middle">Status of the step</text>
+<text x="810" y="76" class="b" text-anchor="middle">What the TPM does</text>
+<rect x="30" y="92" width="300" height="64" rx="10" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="180" y="130" class="b" text-anchor="middle">200 OK</text>
+<rect x="410" y="92" width="180" height="64" rx="10" fill="var(--soft)" stroke="var(--primary)" stroke-width="1.5"/>
+<text x="500" y="130" class="b" text-anchor="middle">HELD</text>
+<rect x="670" y="92" width="300" height="64" rx="10" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="820" y="120" class="b" text-anchor="middle">Ready to Confirm</text>
+<text x="820" y="140" class="s" text-anchor="middle">if the other two are HELD as well</text>
+<path d="M332 124H407" class="a" marker-end="url(#ma)"/>
+<path d="M592 124H667" class="a" marker-end="url(#ma)"/>
+<rect x="30" y="176" width="300" height="64" rx="10" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="180" y="204" class="b" text-anchor="middle">400, 404, 409 or 422</text>
+<text x="180" y="224" class="s" text-anchor="middle">with an error code</text>
+<rect x="410" y="176" width="180" height="64" rx="10" fill="var(--badbg)" stroke="var(--bad)" stroke-width="1.5"/>
+<text x="500" y="214" class="b" text-anchor="middle">REJECTED</text>
+<rect x="670" y="176" width="300" height="64" rx="10" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="820" y="204" class="b" text-anchor="middle">No Cancel for this server</text>
+<text x="820" y="224" class="s" text-anchor="middle">nothing was reserved</text>
+<path d="M332 208H407" class="a" marker-end="url(#ma)"/>
+<path d="M592 208H667" class="a" marker-end="url(#ma)"/>
+<rect x="30" y="260" width="300" height="64" rx="10" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="180" y="288" class="b" text-anchor="middle">No connection at all</text>
+<text x="180" y="308" class="s" text-anchor="middle">retried until 4 s</text>
+<rect x="410" y="260" width="180" height="64" rx="10" fill="var(--badbg)" stroke="var(--bad)" stroke-width="1.5"/>
+<text x="500" y="298" class="b" text-anchor="middle">UNREACHABLE</text>
+<rect x="670" y="260" width="300" height="64" rx="10" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="820" y="288" class="b" text-anchor="middle">No Cancel for this server</text>
+<text x="820" y="308" class="s" text-anchor="middle">no request was ever sent</text>
+<path d="M332 292H407" class="a" marker-end="url(#ma)"/>
+<path d="M592 292H667" class="a" marker-end="url(#ma)"/>
+<rect x="30" y="344" width="300" height="64" rx="10" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="180" y="372" class="b" text-anchor="middle">Timeout, lost connection or 5xx</text>
+<text x="180" y="392" class="s" text-anchor="middle">retried until 4 s</text>
+<rect x="410" y="344" width="180" height="64" rx="10" fill="var(--warm)" stroke="var(--accent)" stroke-width="1.5"/>
+<text x="500" y="382" class="b" text-anchor="middle">UNKNOWN</text>
+<rect x="670" y="344" width="300" height="64" rx="10" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="820" y="372" class="b" text-anchor="middle">Send Cancel to be safe</text>
+<text x="820" y="392" class="s" text-anchor="middle">a reservation may exist</text>
+<path d="M332 376H407" class="a" marker-end="url(#ma)"/>
+<path d="M592 376H667" class="a" marker-end="url(#ma)"/>
+<text x="500" y="448" class="s" text-anchor="middle">If an earlier attempt got no answer and a later one is refused, the status is UNKNOWN, so Cancel is still sent.</text>
+</svg>

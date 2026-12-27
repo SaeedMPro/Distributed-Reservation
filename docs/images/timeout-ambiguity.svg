@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" width="1000" height="470" role="img" aria-labelledby="t d"><title id="t">Without a reply, the TPM cannot know whether a room is held</title><desc id="d">Three cases: the request never reached the hotel, the reply was lost, or the reply came too late.</desc>
+<style>
+svg{--bg:#fff;--band:#EDF0F3;--line:#74818D;--text:#17212B;--muted:#4A5865;--primary:#007A66;--soft:#D9F0EA;--accent:#FA6419;--warm:#FDEBD8;--bad:#9B1C1C;--badbg:#FBE3E1}
+text{font-family:Vazirmatn,"Noto Sans Arabic",Tahoma,"DejaVu Sans",sans-serif;font-size:15px;fill:var(--text)}
+.t{font-size:20px;font-weight:700}.b{font-weight:700}.s{font-size:13px;fill:var(--muted)}.w{fill:#fff;font-weight:700}
+.m{font-size:14px;font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.on{stroke:var(--band)}.p{fill:var(--primary)}.r{fill:var(--bad)}
+.a{stroke:var(--text);stroke-width:2;fill:none}.ap{stroke:var(--primary);stroke-width:2.5;fill:none}.ar{stroke:var(--bad);stroke-width:2;fill:none}
+.d{stroke-dasharray:7 5}.life{stroke:var(--line);stroke-width:1.5;stroke-dasharray:3 5}
+</style>
+<defs><marker id="ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#17212B"/></marker><marker id="mp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#007A66"/></marker><marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#9B1C1C"/></marker></defs>
+<rect width="1000" height="470" rx="14" fill="var(--bg)"/>
+<text x="500.0" y="36" class="t" text-anchor="middle">Without a reply, the TPM cannot know whether a room is held</text>
+<rect x="30" y="60" width="300" height="320" rx="12" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="180" y="88" class="b" text-anchor="middle">1. The request is lost</text>
+<path d="M90 136V322" class="life"/>
+<rect x="48" y="102" width="84" height="34" rx="8" fill="var(--primary)" stroke="var(--primary)" stroke-width="1.5"/>
+<text x="90" y="125" class="w" text-anchor="middle">TPM</text>
+<path d="M270 136V322" class="life"/>
+<rect x="228" y="102" width="84" height="34" rx="8" fill="var(--soft)" stroke="var(--primary)" stroke-width="1.5"/>
+<text x="270" y="125" class="b" text-anchor="middle">Hotel</text>
+<path d="M90 176H180" class="ap"/>
+<path d="M182 168l16 16m0-16l-16 16" stroke="var(--bad)" stroke-width="3.5"/>
+<text x="148" y="168" class="m p" text-anchor="middle">Hold</text>
+<rect x="36" y="250" width="108" height="30" rx="8" fill="var(--warm)" stroke="var(--accent)" stroke-width="1.5"/>
+<text x="90" y="270" class="b" text-anchor="middle">Deadline</text>
+<rect x="60" y="334" width="240" height="32" rx="8" fill="var(--soft)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="180" y="355" class="b" text-anchor="middle">No room is held</text>
+<rect x="350" y="60" width="300" height="320" rx="12" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="500" y="88" class="b" text-anchor="middle">2. The reply is lost</text>
+<path d="M410 136V322" class="life"/>
+<rect x="368" y="102" width="84" height="34" rx="8" fill="var(--primary)" stroke="var(--primary)" stroke-width="1.5"/>
+<text x="410" y="125" class="w" text-anchor="middle">TPM</text>
+<path d="M590 136V322" class="life"/>
+<rect x="548" y="102" width="84" height="34" rx="8" fill="var(--soft)" stroke="var(--primary)" stroke-width="1.5"/>
+<text x="590" y="125" class="b" text-anchor="middle">Hotel</text>
+<path d="M410 176H587" class="ap" marker-end="url(#mp)"/>
+<text x="468" y="168" class="m p" text-anchor="middle">Hold</text>
+<path d="M590 214H510" class="a d"/>
+<path d="M492 206l16 16m0-16l-16 16" stroke="var(--bad)" stroke-width="3.5"/>
+<text x="548" y="206" class="m" text-anchor="middle">HELD</text>
+<rect x="356" y="250" width="108" height="30" rx="8" fill="var(--warm)" stroke="var(--accent)" stroke-width="1.5"/>
+<text x="410" y="270" class="b" text-anchor="middle">Deadline</text>
+<rect x="380" y="334" width="240" height="32" rx="8" fill="var(--badbg)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="500" y="355" class="b" text-anchor="middle">Room held, TPM not told</text>
+<rect x="670" y="60" width="300" height="320" rx="12" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="820" y="88" class="b" text-anchor="middle">3. The reply is late</text>
+<path d="M730 136V322" class="life"/>
+<rect x="688" y="102" width="84" height="34" rx="8" fill="var(--primary)" stroke="var(--primary)" stroke-width="1.5"/>
+<text x="730" y="125" class="w" text-anchor="middle">TPM</text>
+<path d="M910 136V322" class="life"/>
+<rect x="868" y="102" width="84" height="34" rx="8" fill="var(--soft)" stroke="var(--primary)" stroke-width="1.5"/>
+<text x="910" y="125" class="b" text-anchor="middle">Hotel</text>
+<path d="M730 176H907" class="ap" marker-end="url(#mp)"/>
+<text x="788" y="168" class="m p" text-anchor="middle">Hold</text>
+<rect x="676" y="250" width="108" height="30" rx="8" fill="var(--warm)" stroke="var(--accent)" stroke-width="1.5"/>
+<text x="730" y="270" class="b" text-anchor="middle">Deadline</text>
+<path d="M910 304H733" class="a d" marker-end="url(#ma)"/>
+<text x="845" y="297" class="m" text-anchor="middle">HELD</text>
+<rect x="700" y="334" width="240" height="32" rx="8" fill="var(--badbg)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="820" y="355" class="b" text-anchor="middle">Room held, TPM told late</text>
+<text x="500" y="418" class="b" text-anchor="middle">To the TPM all three look the same: the deadline passed and no reply came.</text>
+<text x="500" y="446" class="" text-anchor="middle">Solution: send the request again with the same ID. If there is still no clear answer, send Cancel.</text>
+</svg>

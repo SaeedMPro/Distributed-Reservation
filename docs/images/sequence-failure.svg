@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 784" width="1000" height="784" role="img" aria-labelledby="t d"><title id="t">Failed booking: the conference is full</title><desc id="d">Flight and hotel reply HELD but the conference refuses. The TPM saves the decision to cancel and sends Cancel to flight and hotel only.</desc>
+<style>
+svg{--bg:#fff;--band:#EDF0F3;--line:#74818D;--text:#17212B;--muted:#4A5865;--primary:#007A66;--soft:#D9F0EA;--accent:#FA6419;--warm:#FDEBD8;--bad:#9B1C1C;--badbg:#FBE3E1}
+text{font-family:Vazirmatn,"Noto Sans Arabic",Tahoma,"DejaVu Sans",sans-serif;font-size:15px;fill:var(--text)}
+.t{font-size:20px;font-weight:700}.b{font-weight:700}.s{font-size:13px;fill:var(--muted)}.w{fill:#fff;font-weight:700}
+.m{font-size:14px;font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.on{stroke:var(--band)}.p{fill:var(--primary)}.r{fill:var(--bad)}
+.a{stroke:var(--text);stroke-width:2;fill:none}.ap{stroke:var(--primary);stroke-width:2.5;fill:none}.ar{stroke:var(--bad);stroke-width:2;fill:none}
+.d{stroke-dasharray:7 5}.life{stroke:var(--line);stroke-width:1.5;stroke-dasharray:3 5}
+</style>
+<defs><marker id="ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#17212B"/></marker><marker id="mp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#007A66"/></marker><marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#9B1C1C"/></marker></defs>
+<rect width="1000" height="784" rx="14" fill="var(--bg)"/>
+<text x="500.0" y="36" class="t" text-anchor="middle">Failed booking: the conference is full</text>
+<path d="M90 112V760" class="life"/>
+<rect x="18" y="60" width="144" height="52" rx="10" fill="var(--soft)" stroke="var(--primary)" stroke-width="1.5"/>
+<text x="90" y="82" class="b" text-anchor="middle">User interface</text>
+<text x="90" y="102" text-anchor="middle" style="font-size:12px;fill:var(--muted)">ui</text>
+<path d="M290 112V760" class="life"/>
+<rect x="218" y="60" width="144" height="52" rx="10" fill="var(--primary)" stroke="var(--primary)" stroke-width="1.5"/>
+<text x="290" y="82" class="w" text-anchor="middle">TPM</text>
+<text x="290" y="102" text-anchor="middle" style="font-size:12px;fill:#fff">tpm</text>
+<path d="M500 112V760" class="life"/>
+<rect x="428" y="60" width="144" height="52" rx="10" fill="var(--soft)" stroke="var(--primary)" stroke-width="1.5"/>
+<text x="500" y="82" class="b" text-anchor="middle">Flight</text>
+<text x="500" y="102" text-anchor="middle" style="font-size:12px;fill:var(--muted)">flight</text>
+<path d="M700 112V760" class="life"/>
+<rect x="628" y="60" width="144" height="52" rx="10" fill="var(--soft)" stroke="var(--primary)" stroke-width="1.5"/>
+<text x="700" y="82" class="b" text-anchor="middle">Hotel</text>
+<text x="700" y="102" text-anchor="middle" style="font-size:12px;fill:var(--muted)">hotel</text>
+<path d="M900 112V760" class="life"/>
+<rect x="828" y="60" width="144" height="52" rx="10" fill="var(--soft)" stroke="var(--primary)" stroke-width="1.5"/>
+<text x="900" y="82" class="b" text-anchor="middle">Conference</text>
+<text x="900" y="102" text-anchor="middle" style="font-size:12px;fill:var(--muted)">conference</text>
+<path d="M92 146H287" class="a" marker-end="url(#ma)"/>
+<text x="190.0" y="139" class="m " text-anchor="middle">Booking request</text>
+<path d="M288 176H93" class="a d" marker-end="url(#ma)"/>
+<text x="190.0" y="169" class="m " text-anchor="middle">Transaction ID</text>
+<rect x="212" y="196" width="776" height="212" rx="10" fill="var(--band)"/>
+<text x="228" y="216" class="s" text-anchor="start">Phase 1: three Holds in parallel, on three threads</text>
+<path d="M292 244H497" class="ap" marker-end="url(#mp)"/>
+<text x="395.0" y="237" class="m on p" text-anchor="middle">Hold</text>
+<path d="M292 270H697" class="ap" marker-end="url(#mp)"/>
+<text x="600.0" y="263" class="m on p" text-anchor="middle">Hold</text>
+<path d="M292 296H897" class="ap" marker-end="url(#mp)"/>
+<text x="800.0" y="289" class="m on p" text-anchor="middle">Hold</text>
+<path d="M498 328H293" class="a d" marker-end="url(#ma)"/>
+<text x="395.0" y="321" class="m on " text-anchor="middle">HELD</text>
+<path d="M698 354H293" class="a d" marker-end="url(#ma)"/>
+<text x="600.0" y="347" class="m on " text-anchor="middle">HELD</text>
+<path d="M898 380H293" class="ar d" marker-end="url(#mr)"/>
+<text x="800.0" y="373" class="m on r" text-anchor="middle">NO_CAPACITY</text>
+<rect x="165.0" y="424" width="250" height="34" rx="8" fill="var(--badbg)" stroke="var(--bad)" stroke-width="1.5"/>
+<text x="290" y="446" class="b" text-anchor="middle">Save decision: CANCELLING</text>
+<rect x="212" y="474" width="776" height="160" rx="10" fill="var(--band)"/>
+<text x="228" y="494" class="s" text-anchor="start">Phase 2: undo with Cancel</text>
+<path d="M292 522H497" class="ap" marker-end="url(#mp)"/>
+<text x="395.0" y="515" class="m on p" text-anchor="middle">Cancel</text>
+<path d="M292 548H697" class="ap" marker-end="url(#mp)"/>
+<text x="600.0" y="541" class="m on p" text-anchor="middle">Cancel</text>
+<path d="M498 580H293" class="a d" marker-end="url(#ma)"/>
+<text x="395.0" y="573" class="m on " text-anchor="middle">CANCELLED</text>
+<path d="M698 606H293" class="a d" marker-end="url(#ma)"/>
+<text x="600.0" y="599" class="m on " text-anchor="middle">CANCELLED</text>
+<text x="900" y="560" class="m on" text-anchor="middle">Nothing was held,</text>
+<text x="900" y="580" class="m on" text-anchor="middle">so no Cancel is needed</text>
+<rect x="165.0" y="650" width="250" height="34" rx="8" fill="var(--badbg)" stroke="var(--bad)" stroke-width="1.5"/>
+<text x="290" y="672" class="b" text-anchor="middle">Save result: CANCELLED</text>
+<path d="M92 716H287" class="a" marker-end="url(#ma)"/>
+<text x="190.0" y="709" class="m " text-anchor="middle">What is the status?</text>
+<path d="M288 746H93" class="a d" marker-end="url(#ma)"/>
+<text x="190.0" y="739" class="m r" text-anchor="middle">Cancelled</text>
+</svg>
