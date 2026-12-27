@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" width="1000" height="800" role="img" aria-labelledby="t d"><title id="t">The calls behind one successful booking</title><desc id="d">Browser, user interface, TPM and a server exchange HTTP requests; status codes are shown on the replies.</desc>
+<style>
+svg{--bg:#fff;--band:#EDF0F3;--line:#74818D;--text:#17212B;--muted:#4A5865;--primary:#007A66;--soft:#D9F0EA;--accent:#FA6419;--warm:#FDEBD8;--bad:#9B1C1C;--badbg:#FBE3E1}
+text{font-family:Vazirmatn,"Noto Sans Arabic",Tahoma,"DejaVu Sans",sans-serif;font-size:15px;fill:var(--text)}
+.t{font-size:20px;font-weight:700}.b{font-weight:700}.s{font-size:13px;fill:var(--muted)}.w{fill:#fff;font-weight:700}
+.m{font-size:14px;font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.on{stroke:var(--band)}.p{fill:var(--primary)}.r{fill:var(--bad)}
+.a{stroke:var(--text);stroke-width:2;fill:none}.ap{stroke:var(--primary);stroke-width:2.5;fill:none}.ar{stroke:var(--bad);stroke-width:2;fill:none}
+.d{stroke-dasharray:7 5}.life{stroke:var(--line);stroke-width:1.5;stroke-dasharray:3 5}
+.c{font-family:ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;font-size:14px}.cs{font-family:ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;font-size:12.5px;fill:var(--muted)}</style>
+<defs><marker id="ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#17212B"/></marker><marker id="mp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#007A66"/></marker><marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#9B1C1C"/></marker></defs>
+<rect width="1000" height="800" rx="14" fill="var(--bg)"/>
+<text x="500.0" y="36" class="t" text-anchor="middle">The calls behind one successful booking</text>
+<path d="M90 112V780" class="life"/>
+<rect x="12" y="60" width="156" height="52" rx="10" fill="var(--soft)" stroke="var(--primary)" stroke-width="1.5"/>
+<text x="90" y="92" class="b" text-anchor="middle">Browser</text>
+<path d="M340 112V780" class="life"/>
+<rect x="262" y="60" width="156" height="52" rx="10" fill="var(--soft)" stroke="var(--primary)" stroke-width="1.5"/>
+<text x="340" y="82" class="b" text-anchor="middle">User interface</text>
+<text x="340" y="102" text-anchor="middle" style="font-size:12px;fill:var(--muted)">:8080</text>
+<path d="M620 112V780" class="life"/>
+<rect x="542" y="60" width="156" height="52" rx="10" fill="var(--primary)" stroke="var(--primary)" stroke-width="1.5"/>
+<text x="620" y="82" class="w" text-anchor="middle">TPM</text>
+<text x="620" y="102" text-anchor="middle" style="font-size:12px;fill:#fff">:8090</text>
+<path d="M900 112V780" class="life"/>
+<rect x="822" y="60" width="156" height="52" rx="10" fill="var(--soft)" stroke="var(--primary)" stroke-width="1.5"/>
+<text x="900" y="82" class="b" text-anchor="middle">Each server</text>
+<text x="900" y="102" text-anchor="middle" style="font-size:12px;fill:var(--muted)">:8101 to :8103</text>
+<path d="M92 150H337" class="a" marker-end="url(#ma)"/>
+<text x="215.0" y="143" text-anchor="middle" class="c m">POST /book</text>
+<text x="215.0" y="167" text-anchor="middle" class="cs m" style="stroke-width:5px">form fields</text>
+<path d="M342 196H617" class="a" marker-end="url(#ma)"/>
+<text x="480.0" y="189" text-anchor="middle" class="c m">POST /v1/transactions</text>
+<text x="480.0" y="213" text-anchor="middle" class="cs m" style="stroke-width:5px">booking JSON + request_key</text>
+<path d="M618 244H343" class="a d" marker-end="url(#ma)"/>
+<text x="480.0" y="237" text-anchor="middle" class="c m">202 Accepted</text>
+<text x="480.0" y="261" text-anchor="middle" class="cs m" style="stroke-width:5px">{&quot;id&quot;: &quot;TX-...&quot;}</text>
+<path d="M338 290H93" class="a d" marker-end="url(#ma)"/>
+<text x="215.0" y="283" text-anchor="middle" class="c m">303 See Other</text>
+<text x="215.0" y="307" text-anchor="middle" class="cs m" style="stroke-width:5px">Location: /tx/TX-...</text>
+<rect x="548" y="312" width="440" height="124" rx="10" fill="var(--band)"/>
+<text x="976" y="332" class="s" text-anchor="end">x3 in parallel</text>
+<path d="M622 364H897" class="ap" marker-end="url(#mp)"/>
+<text x="760.0" y="357" text-anchor="middle" class="c m on">PUT /v1/reservations/{id}</text>
+<text x="760.0" y="381" text-anchor="middle" class="cs m on" style="stroke-width:5px">flight, hotel or conference JSON</text>
+<path d="M898 414H623" class="a d" marker-end="url(#ma)"/>
+<text x="760.0" y="407" text-anchor="middle" class="c m on">200 HELD</text>
+<rect x="510" y="448" width="220" height="30" rx="8" fill="var(--warm)" stroke="var(--accent)" stroke-width="1.5"/>
+<text x="620" y="468" class="b" text-anchor="middle">Save CONFIRMING</text>
+<rect x="548" y="490" width="440" height="104" rx="10" fill="var(--band)"/>
+<text x="976" y="510" class="s" text-anchor="end">x3 in parallel</text>
+<path d="M622 540H897" class="ap" marker-end="url(#mp)"/>
+<text x="760.0" y="533" text-anchor="middle" class="c m on">POST .../{id}/confirm</text>
+<path d="M898 576H623" class="a d" marker-end="url(#ma)"/>
+<text x="760.0" y="569" text-anchor="middle" class="c m on">200 CONFIRMED</text>
+<rect x="510" y="606" width="220" height="30" rx="8" fill="var(--soft)" stroke="var(--primary)" stroke-width="1.5"/>
+<text x="620" y="626" class="b" text-anchor="middle">Save CONFIRMED</text>
+<path d="M92 650H337" class="a" marker-end="url(#ma)"/>
+<text x="215.0" y="643" text-anchor="middle" class="c m">GET /tx/{id}/live</text>
+<text x="215.0" y="667" text-anchor="middle" class="cs m" style="stroke-width:5px">HTMX, every 1 s</text>
+<path d="M342 680H617" class="a" marker-end="url(#ma)"/>
+<text x="480.0" y="673" text-anchor="middle" class="c m">GET /v1/transactions/{id}</text>
+<path d="M618 716H343" class="a d" marker-end="url(#ma)"/>
+<text x="480.0" y="709" text-anchor="middle" class="c m">200 CONFIRMED</text>
+<path d="M338 752H93" class="a d" marker-end="url(#ma)"/>
+<text x="215.0" y="745" text-anchor="middle" class="c m">200 HTML</text>
+<text x="215.0" y="769" text-anchor="middle" class="cs m" style="stroke-width:5px">no polling attribute: stops</text>
+</svg>

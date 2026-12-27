@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" width="1000" height="430" role="img" aria-labelledby="t d"><title id="t">States of a transaction</title><desc id="d">The successful path runs from CREATED to CONFIRMED. The undo path runs through CANCELLING to CANCELLED.</desc>
+<style>
+svg{--bg:#fff;--band:#EDF0F3;--line:#74818D;--text:#17212B;--muted:#4A5865;--primary:#007A66;--soft:#D9F0EA;--accent:#FA6419;--warm:#FDEBD8;--bad:#9B1C1C;--badbg:#FBE3E1}
+text{font-family:Vazirmatn,"Noto Sans Arabic",Tahoma,"DejaVu Sans",sans-serif;font-size:15px;fill:var(--text)}
+.t{font-size:20px;font-weight:700}.b{font-weight:700}.s{font-size:13px;fill:var(--muted)}.w{fill:#fff;font-weight:700}
+.m{font-size:14px;font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.on{stroke:var(--band)}.p{fill:var(--primary)}.r{fill:var(--bad)}
+.a{stroke:var(--text);stroke-width:2;fill:none}.ap{stroke:var(--primary);stroke-width:2.5;fill:none}.ar{stroke:var(--bad);stroke-width:2;fill:none}
+.d{stroke-dasharray:7 5}.life{stroke:var(--line);stroke-width:1.5;stroke-dasharray:3 5}
+</style>
+<defs><marker id="ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#17212B"/></marker><marker id="mp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#007A66"/></marker><marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#9B1C1C"/></marker></defs>
+<rect width="1000" height="430" rx="14" fill="var(--bg)"/>
+<text x="500.0" y="36" class="t" text-anchor="middle">States of a transaction</text>
+<rect x="30" y="120" width="170" height="60" rx="10" fill="var(--band)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="115" y="146" class="b" text-anchor="middle">CREATED</text>
+<text x="115" y="168" class="s" text-anchor="middle">request saved</text>
+<rect x="290" y="120" width="170" height="60" rx="10" fill="var(--warm)" stroke="var(--accent)" stroke-width="1.5"/>
+<text x="375" y="146" class="b" text-anchor="middle">HOLDING</text>
+<text x="375" y="168" class="s" text-anchor="middle">waiting for replies</text>
+<rect x="550" y="120" width="170" height="60" rx="10" fill="var(--warm)" stroke="var(--accent)" stroke-width="1.5"/>
+<text x="635" y="146" class="b" text-anchor="middle">CONFIRMING</text>
+<text x="635" y="168" class="s" text-anchor="middle">decision made</text>
+<rect x="800" y="120" width="170" height="60" rx="10" fill="var(--soft)" stroke="var(--primary)" stroke-width="1.5"/>
+<text x="885" y="146" class="b" text-anchor="middle">CONFIRMED</text>
+<text x="885" y="168" class="s" text-anchor="middle">success</text>
+<rect x="550" y="310" width="170" height="60" rx="10" fill="var(--warm)" stroke="var(--accent)" stroke-width="1.5"/>
+<text x="635" y="336" class="b" text-anchor="middle">CANCELLING</text>
+<text x="635" y="358" class="s" text-anchor="middle">undoing holds</text>
+<rect x="800" y="310" width="170" height="60" rx="10" fill="var(--badbg)" stroke="var(--bad)" stroke-width="1.5"/>
+<text x="885" y="336" class="b" text-anchor="middle">CANCELLED</text>
+<text x="885" y="358" class="s" text-anchor="middle">nothing booked</text>
+<path d="M202 150H287" class="a" marker-end="url(#ma)"/>
+<path d="M462 150H547" class="ap" marker-end="url(#mp)"/>
+<text x="505" y="104" class="p b" text-anchor="middle">All three HELD</text>
+<path d="M722 150H797" class="ap" marker-end="url(#mp)"/>
+<text x="760" y="104" class="p b" text-anchor="middle">All confirmed</text>
+<path d="M375 182V340H547" class="ar" marker-end="url(#mr)"/>
+<text x="362" y="250" class="r b" text-anchor="end">Refused, timed out</text>
+<text x="362" y="274" class="r b" text-anchor="end">or TPM restarted</text>
+<path d="M635 182V307" class="ar" marker-end="url(#mr)"/>
+<text x="648" y="250" class="r b" text-anchor="start">A hold had expired</text>
+<path d="M722 340H797" class="ar" marker-end="url(#mr)"/>
+<path d="M115 182V372H547" class="ar d" marker-end="url(#mr)"/>
+<text x="330" y="394" class="s" text-anchor="middle">TPM restarted before sending any Hold</text>
+</svg>

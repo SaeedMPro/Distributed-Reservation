@@ -1,0 +1,56 @@
+name: travelsaga
+
+x-common: &common
+  restart: unless-stopped
+  healthcheck:
+    test: ["CMD", "/app", "-health"]
+    interval: 5s
+    timeout: 3s
+    retries: 5
+    start_interval: 500ms
+    start_period: 20s
+
+x-urls: &urls
+  FLIGHT_URL: http://flight:8101
+  HOTEL_URL: http://hotel:8102
+  CONFERENCE_URL: http://conference:8103
+
+services:
+  flight:
+    <<: *common
+    build: { context: ., dockerfile: deploy/Dockerfile, args: { SERVICE: flight } }
+    environment: { DB_PATH: /data/flight.db, DEMO_MODE: "true" }
+    volumes: ["flight-data:/data"]
+
+  hotel:
+    <<: *common
+    build: { context: ., dockerfile: deploy/Dockerfile, args: { SERVICE: hotel } }
+    environment: { DB_PATH: /data/hotel.db, DEMO_MODE: "true" }
+    volumes: ["hotel-data:/data"]
+
+  conference:
+    <<: *common
+    build: { context: ., dockerfile: deploy/Dockerfile, args: { SERVICE: conference } }
+    environment: { DB_PATH: /data/conference.db, DEMO_MODE: "true" }
+    volumes: ["conference-data:/data"]
+
+  tpm:
+    <<: *common
+    build: { context: ., dockerfile: deploy/Dockerfile, args: { SERVICE: tpm } }
+    environment: { DB_PATH: /data/tpm.db, <<: *urls }
+    volumes: ["tpm-data:/data"]
+    depends_on: [flight, hotel, conference]
+
+  # Only the UI is published. DEMO_MODE enables the fault page.
+  ui:
+    <<: *common
+    build: { context: ., dockerfile: deploy/Dockerfile, args: { SERVICE: ui } }
+    environment: { TPM_URL: http://tpm:8090, DEMO_MODE: "true", <<: *urls }
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on: [tpm]
+
+volumes:
+  flight-data:
+  hotel-data:
+  conference-data:
+  tpm-data:
