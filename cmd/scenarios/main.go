@@ -178,7 +178,7 @@ func main() {
 	harness.Parallel(len(scenarios), *workers, func(i int) { results[i] = execute(*bin, scenarios[i]) })
 
 	var b strings.Builder
-	fmt.Fprintf(&b, "# Scenario results\n\nRun: %s. Machine: %s.\n\n", time.Now().Format("02/01/2006 15:04"), harness.Machine())
+	fmt.Fprintf(&b, "# Scenario results\n\nMachine: %s.\n\n", harness.Machine())
 	b.WriteString("Capacity used is flight seats / hotel room nights / conference tickets, read from the three servers at the end.\n\n")
 	b.WriteString("| # | Scenario | Final state | Failed service | Reason | Capacity used | Time (ms) | Result |\n|---|---|---|---|---|---|---|---|\n")
 	failed := 0

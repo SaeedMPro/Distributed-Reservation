@@ -1,5 +1,9 @@
 # Architecture and design
 
+One booking needs three independent servers to agree. This page explains how the parts work together, what happens when one fails, and why the system was built this way.
+
+**In short:** the TPM holds a place on all three servers in parallel, saves its decision, then confirms or cancels all three. Every command can be repeated safely, and every hold expires by itself.
+
 ## Parts of the system
 
 ![How the parts communicate](images/communication.svg)
@@ -52,16 +56,7 @@ Time runs from top to bottom. Solid lines are requests and dashed lines are repl
 
 ## Server API
 
-| Request | Effect |
-|---|---|
-| `PUT /v1/reservations/{txID}` | Hold: check capacity and reserve temporarily |
-| `POST /v1/reservations/{txID}/confirm` | Make the hold permanent |
-| `POST /v1/reservations/{txID}/cancel` | Release a hold or a confirmed booking |
-| `GET /v1/reservations/{txID}` | Show one reservation |
-| `GET /v1/inventory` | Show capacity |
-| `PUT /admin/fault` | Simulate failure, delay or a lost reply; only with `DEMO_MODE` |
-
-The [API reference](api.md) shows every endpoint, body and error code.
+All three servers offer the same operations: Hold, Confirm, Cancel, and reading a reservation or the capacity. The [API reference](api.md) lists every endpoint, body and error code, and shows [what each command does in each state](api.md#what-each-command-does-in-each-state).
 
 ## How the system stays correct
 
@@ -107,7 +102,7 @@ The system is still distributed. Five processes communicate only over the networ
 
 If the TPM is down for longer than the hold time during Confirm, one server may no longer be able to confirm. The TPM then cancels all three bookings when it returns, including any that were already confirmed.
 
-`make scenarios` tests a TPM crash during Hold and during Confirm.
+`make scenarios` includes a TPM crash during Hold and another during Confirm.
 
 ### Remaining risk
 
@@ -118,7 +113,7 @@ If `tpm.db` is permanently lost during Confirm, one server may have confirmed wh
 1. **Several TPMs with a replicated log.** The log is kept in a replicated database, and a lease makes sure only one TPM works on a transaction at a time. If one fails, another continues.
 2. **A saga without a coordinator (choreography).** The services react to each other's events. This does not fit the assignment, which requires a TPM, and the message broker would then need replication instead.
 
-Starting a second TPM today would not work: the log is a local SQLite file, and recovery assumes there is only one TPM. The assignment does not ask for high availability, so the simpler design was chosen.
+Simply starting a second TPM would not work: the log is a local SQLite file, and recovery assumes there is only one TPM. The assignment does not ask for high availability, so the simpler design was chosen.
 
 ## Limitations
 

@@ -19,8 +19,8 @@ run: build           ## start all five processes without Docker; Ctrl+C stops th
 scenarios: build     ## run the scenarios against real processes
 	./bin/scenarios -bin bin
 
-bench: build
-	./bin/bench -bin bin -out docs/results/bench.md
+bench: build         ## measure response time and success rate
+	./bin/bench -bin bin
 
 vendor:              ## local copy of the modules, so Docker builds offline
 	go mod vendor

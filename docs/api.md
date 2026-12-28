@@ -1,6 +1,16 @@
 # API reference
 
-The booking, reservation and error examples were recorded from a running system on 27/12/2026. IDs and times are shortened.
+This page describes every endpoint, what it accepts and what it returns. In the examples, IDs are shortened, and `YYYY-MM-DD` and `<time>` stand for real values. Times are in UTC, in RFC 3339 format.
+
+| Section | Use it to find |
+|---|---|
+| [All endpoints](#all-endpoints) | A map of the whole system |
+| [The calls behind one booking](#the-calls-behind-one-booking) | The order of the HTTP calls |
+| [TPM](#tpm) | How to start and read a transaction |
+| [Flight, hotel and conference servers](#flight-hotel-and-conference-servers) | Hold, Confirm and Cancel |
+| [Errors](#errors) | Error codes and their meaning |
+| [Simulated faults](#simulated-faults) | How to make a server fail on purpose |
+| [Try it yourself](#try-it-yourself) | Commands to run |
 
 ## All endpoints
 
@@ -25,8 +35,8 @@ The TPM replies with 202 before the booking is finished. The browser then asks f
 ```json
 {
   "request_key": "demo-key-1",
-  "flight":     { "origin": "THR", "destination": "MHD", "date": "2027-01-03" },
-  "hotel":      { "city": "MHD", "check_in": "2027-01-03", "check_out": "2027-01-05" },
+  "flight":     { "origin": "THR", "destination": "MHD", "date": "YYYY-MM-DD" },
+  "hotel":      { "city": "MHD", "check_in": "YYYY-MM-DD", "check_out": "YYYY-MM-DD" },
   "conference": { "conference_id": "CONF-DS" }
 }
 ```
@@ -55,14 +65,14 @@ The TPM checks only that the fields are well formed. Whether a city or conferenc
   "id": "TX-5LQN...",
   "state": "CONFIRMED",
   "request": { "...": "the original request" },
-  "hold_ms": 6.143,
-  "created_at": "2026-12-27T13:43:13.065Z",
-  "updated_at": "2026-12-27T13:43:13.074Z",
+  "hold_ms": 6.1,
+  "created_at": "<time>",
+  "updated_at": "<time>",
   "steps": [
-    { "service": "flight", "status": "CONFIRMED", "attempts": 1, "thread_id": 310417, "hold_ms": 1.002 }
+    { "service": "flight", "status": "CONFIRMED", "attempts": 1, "thread_id": 12345, "hold_ms": 1.0 }
   ],
   "events": [
-    { "at": "2026-12-27T13:43:13.066Z", "service": "flight", "type": "HOLD_START", "thread_id": 310417 }
+    { "at": "<time>", "service": "flight", "type": "HOLD_START", "thread_id": 12345 }
   ]
 }
 ```
@@ -82,8 +92,8 @@ All three have the same contract. Only the body of Hold differs. Confirm and Can
 
 | Server | Body of Hold |
 |---|---|
-| Flight | `{"origin": "THR", "destination": "MHD", "date": "2027-01-03"}` |
-| Hotel | `{"city": "MHD", "check_in": "2027-01-03", "check_out": "2027-01-05"}` |
+| Flight | `{"origin": "THR", "destination": "MHD", "date": "YYYY-MM-DD"}` |
+| Hotel | `{"city": "MHD", "check_in": "YYYY-MM-DD", "check_out": "YYYY-MM-DD"}` |
 | Conference | `{"conference_id": "CONF-DS"}` |
 
 A successful Hold, Confirm or Cancel returns 200 and the reservation:
@@ -93,8 +103,8 @@ A successful Hold, Confirm or Cancel returns 200 and the reservation:
   "tx_id": "TX-1",
   "service": "flight",
   "status": "HELD",
-  "expires_at": "2026-12-27T13:44:12.877Z",
-  "updated_at": "2026-12-27T13:43:12.877Z"
+  "expires_at": "<time>",
+  "updated_at": "<time>"
 }
 ```
 

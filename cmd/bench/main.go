@@ -23,7 +23,7 @@ func main() {
 	flag.Parse()
 
 	var b strings.Builder
-	fmt.Fprintf(&b, "# Benchmark results\n\nRun: %s. Machine: %s.\n", time.Now().Format("02/01/2006 15:04"), harness.Machine())
+	fmt.Fprintf(&b, "# Benchmark results\n\nMachine: %s.\n", harness.Machine())
 	err := load(&b, *bin, *perLevel)
 	if err == nil {
 		err = contention(&b, *bin)

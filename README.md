@@ -4,6 +4,12 @@ A distributed system that books a flight, a hotel room and a conference ticket a
 
 ![How the parts communicate](docs/images/communication.svg)
 
+1. The user submits one form.
+2. The Transaction Processing Monitor (TPM) asks all three servers, in parallel, to **hold** a place.
+3. If all three agree, it **confirms** them. If one refuses or does not answer in time, it **cancels** the others.
+
+Each server has its own process and database. The system handles lost replies, slow servers and crashes without overbooking or booking twice.
+
 ## Run with Docker
 
 You need Docker with Compose, and Go 1.26 or later for `make up`.
@@ -37,11 +43,11 @@ The databases are created in `data/`. Ports 8080, 8090 and 8101 to 8103 must be 
 
 The last two start their own copy of the system with temporary databases. They do not touch a running system.
 
-### Scenario results
+### Scenarios
 
-Last run on 27/12/2026: all nine passed. Each scenario checks the final state and the capacity used on all three servers.
+Each scenario checks the final state and the capacity used on all three servers.
 
-| Scenario | Result |
+| Scenario | Expected result |
 |---|---|
 | All three servers succeed | Confirmed |
 | Flight, hotel or conference is full (three scenarios) | Cancelled, no capacity used |
@@ -66,8 +72,10 @@ Docker Compose and `make run` both turn `DEMO_MODE` on.
 
 ## Documents
 
-- [Architecture and design](docs/architecture.md)
-- [API reference](docs/api.md): all endpoints, contracts and errors
-- [Distributed systems crash course](docs/crash-course.md): the course ideas, explained with this project
-- [Performance report](docs/performance-report.md)
-- [Demo guide](docs/demo-script.md)
+| Document | Read it to learn |
+|---|---|
+| [Architecture and design](docs/architecture.md) | How a booking works, how it stays correct, and why it was built this way |
+| [API reference](docs/api.md) | Every endpoint, contract and error code |
+| [Crash course](docs/crash-course.md) | The ideas of the course, explained with this project |
+| [Performance report](docs/performance-report.md) | Response time, success rate and the gain from parallel requests |
+| [Demo guide](docs/demo-script.md) | What to show in a live demo or video |

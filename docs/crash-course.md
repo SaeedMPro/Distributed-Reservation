@@ -69,7 +69,7 @@ A **fault** is the cause, an **error** is the wrong state it creates, and a **fa
 
 A system can grow in size, in geography and in administration (Book pp. 24-25). The main techniques are hiding delays, splitting the work and making copies (Slides 1, pp. 48-51).
 
-**In this project:** parallel requests hide delay. With servers that each needed 200 ms, three Holds took 605 ms one after another and 202 ms in parallel. See the [performance report](performance-report.md).
+**In this project:** parallel requests hide delay. When all three servers are equally slow, three parallel Holds take about a third of the time of three Holds in a row. See the [performance report](performance-report.md).
 
 ## 3. Architecture
 

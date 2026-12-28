@@ -1,38 +1,49 @@
 # Performance report
 
-Measured with `make bench` on local processes, without Docker.
+## Main findings
 
-- Date: 27/12/2026
-- Computer: Intel Core i5-13420H with 12 threads, Linux, Go 1.26.8
-- Raw output: [bench.md](results/bench.md)
+- **Every booking succeeds when there is capacity**, even with 64 clients at once.
+- **Nothing is overbooked** when there are more requests than places.
+- **Parallel Hold is about three times faster** than asking the servers one after another.
+- **The likely bottleneck is the TPM database**, so more clients mean longer waits, not more bookings per second.
 
-All processes ran on one computer, so these numbers do not include real network delay.
+## How it is measured
 
-## Enough capacity for everyone
+`make bench` starts its own copy of the system with temporary databases, runs the three experiments below and prints the results. It also checks that nothing is overbooked and that no temporary holds are left.
 
-Each simulated client sends its next booking as soon as the previous one is finished. Time is measured from saving the request to saving the final state in the TPM.
+The figures are rounded results from a laptop with an Intel Core i5-13420H and 12 threads, running Linux without Docker. They will differ on other computers. Even on the same one, response times under load can vary by more than half between runs, depending on what else is running. Look at the pattern rather than the exact values. All processes share one computer, so real network delay is not included.
 
-| Clients | Bookings | Success | Bookings per second | Median (ms) | 95th percentile (ms) | 99th percentile (ms) |
-|---|---|---|---|---|---|---|
-| 1 | 666 | 100% | 111 | 5.5 | 9.6 | 11.0 |
-| 4 | 1246 | 100% | 207 | 13.0 | 26.4 | 34.2 |
-| 16 | 1049 | 100% | 174 | 70.9 | 131.2 | 167.7 |
-| 64 | 943 | 100% | 152 | 333.3 | 574.2 | 676.6 |
+## 1. Enough capacity for everyone
 
-Throughput was highest with 4 clients. With more clients, requests mostly wait longer. The likely cause is the TPM database: every transaction is written safely to disk several times, and SQLite allows one writer at a time. This is the price of decisions that survive a crash.
+Each simulated client sends its next booking as soon as the previous one is finished. Response time runs from saving the request to saving the final state in the TPM.
 
-## More requests than places
+| Clients | Success | Bookings per second | Median (ms) | 95th percentile (ms) | 99th percentile (ms) |
+|---|---|---|---|---|---|
+| 1 | 100% | 110 | 6 | 10 | 11 |
+| 4 | 100% | 210 | 13 | 26 | 34 |
+| 16 | 100% | 170 | 70 | 130 | 170 |
+| 64 | 100% | 150 | 330 | 570 | 680 |
 
-50 clients sent 200 bookings for 30 places. Exactly 30 were confirmed and 170 were cancelled. That is a 15% success rate, the highest possible here. Nothing was overbooked and no temporary holds were left.
+Throughput is highest with 4 clients. Beyond that, requests mostly wait in line. Every transaction is written safely to disk several times, and SQLite allows one writer at a time. This is the price of decisions that survive a crash.
 
-## Parallel and sequential Hold
+## 2. More requests than places
 
-All three servers were given the same artificial processing time. The numbers are medians of 15 runs.
+50 clients send 200 bookings for 30 places.
+
+| Bookings | Confirmed | Cancelled | Overbooked | Holds left |
+|---|---|---|---|---|
+| 200 | 30 | 170 | 0 | 0 |
+
+A 15% success rate is the highest possible here, because only 30 places exist.
+
+## 3. Parallel and sequential Hold
+
+All three servers are given the same artificial processing time. Each figure is the median of 15 rounds.
 
 | Server processing time (ms) | One after another (ms) | In parallel (ms) | Speedup |
 |---|---|---|---|
-| 0 | 1.8 | 0.9 | 2.1x |
-| 50 | 154.2 | 51.5 | 3.0x |
-| 200 | 605.4 | 201.8 | 3.0x |
+| 0 | 1.8 | 0.9 | 2x |
+| 50 | 154 | 52 | 3x |
+| 200 | 605 | 202 | 3x |
 
 In parallel, the total time is close to that of the slowest server, not the sum of all three. When the servers have almost nothing to do, communication overhead matters more and the speedup is smaller.
